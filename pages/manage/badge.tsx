@@ -73,11 +73,11 @@ const BadgeManagement: React.FC<Props> = ({ userId }) => {
     for (let badge of appliedBadges) {
       const response = await fetch(`${baseURL}/admin/manage/badge`, {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
           "X-username": username,
           "X-action": selectedAction,
-          "X-modid": userId,
           "X-badge": badge.value,
           "X-entity": entityType,
         },
@@ -130,7 +130,7 @@ const BadgeManagement: React.FC<Props> = ({ userId }) => {
           </label>
           <select
             id="entityType"
-            className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
             value={entityType}
             onChange={(e) => setentityType(e.target.value)}
           >
@@ -146,7 +146,7 @@ const BadgeManagement: React.FC<Props> = ({ userId }) => {
           </label>
           <select
             id="action"
-            className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
             value={selectedAction}
             onChange={(e) => setSelectedAction(e.target.value)}
           >
@@ -160,7 +160,7 @@ const BadgeManagement: React.FC<Props> = ({ userId }) => {
           <label htmlFor="username" className="block font-medium mb-2">
             {entityType === "user" ? "User Name" : "Coterie Name"}
           </label>
-          <div className="relative border border-blue-800 rounded">
+          <div className="relative border border-blue-800 rounded-sm">
             {profilePicture && entityType === "user" && (
               <div className="absolute inset-y-0 left-0 flex items-center pl-3">
                 <img
@@ -174,7 +174,7 @@ const BadgeManagement: React.FC<Props> = ({ userId }) => {
               type="text"
               id="username"
               placeholder={`Enter the ${entityType.toLowerCase()} name...`}
-              className={`w-full px-4 py-2 border text-white border-gray-300 bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${profilePicture && entityType === "user" ? "pl-14" : "pl-4"}`}
+              className={`w-full px-4 py-2 border text-white border-gray-300 bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${profilePicture && entityType === "user" ? "pl-14" : "pl-4"}`}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
             />

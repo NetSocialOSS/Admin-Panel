@@ -1,4 +1,3 @@
-import fetch from "isomorphic-unfetch";
 import useSWR from "swr";
 
 export default function SWR(url, interval = 3000) {

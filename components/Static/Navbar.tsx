@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from "react";
 import Image from "next/image";
-import Bar from "../CLUI";
+import dynamic from "next/dynamic";
 import {
   FaHome,
   FaUserCog,
@@ -16,7 +16,9 @@ import { SiSimpleanalytics } from "react-icons/si";
 import SidebarItem from "../SidebarItem";
 import DropdownMenu from "./DropdownMenu";
 import { useRouter } from "next/router";
-import Cookies from "js-cookie";
+
+// jQuery needs a browser, so the command bar is not rendered on the server.
+const Bar = dynamic(() => import("../CLUI"), { ssr: false });
 
 interface NavbarProps {
   children: React.ReactNode;
@@ -44,8 +46,6 @@ const Navbar: React.FC<NavbarProps> = ({
       });
 
       if (response.ok) {
-        localStorage.removeItem("user_id");
-        Cookies.remove("token");
         window.location.href = "/login";
       } else {
         // Handle logout failure if needed
@@ -124,11 +124,11 @@ const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       <div
-        className={`fixed top-0 left-0 h-screen lg:w-[270px] bg-opacity-80 z-[2] transition-transform transform ${
+        className={`fixed top-0 left-0 h-screen lg:w-[270px] z-[2] transition-transform transform ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
         } lg:translate-x-0 lg:block`}
       >
-        <div className="h-[90px] flex items-center p-4 bg-opacity-80">
+        <div className="h-[90px] flex items-center p-4">
           <Image
             src="https://cdn.netsocial.app/images/png/netsocial-transparent.png"
             width={50}

@@ -39,12 +39,12 @@ export default function Partners() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="lg:text-center">
             <h2 className="mt-16 text-4xl font-bold leading-tight tracking-tight text-cyber-cyan sm:text-5xl">
-              <span className="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent text-7xl text-center">
+              <span className="bg-linear-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent text-7xl text-center">
                 Blogs
               </span>
             </h2>
             <p className="mt-4 max-w-2xl text-xl text-neon-blue lg:mx-auto">
-              <span className="bg-gradient-to-r from-orange-600 via-pink-600 to-purple-600 bg-clip-text ">
+              <span className="bg-linear-to-r from-orange-600 via-pink-600 to-purple-600 bg-clip-text ">
                 We value our partners at NetSocial and appreciate their support.
               </span>
             </p>
@@ -55,11 +55,11 @@ export default function Partners() {
           ? Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="bg-black shadow rounded-lg p-6 animate-pulse"
+                className="bg-black shadow-sm rounded-lg p-6 animate-pulse"
               >
                 <div className="h-48 bg-gray-300 rounded-lg mb-4"></div>
-                <div className="h-4 bg-gray-300 rounded w-3/4 mb-2"></div>
-                <div className="h-4 bg-gray-300 rounded w-1/2"></div>
+                <div className="h-4 bg-gray-300 rounded-sm w-3/4 mb-2"></div>
+                <div className="h-4 bg-gray-300 rounded-sm w-1/2"></div>
               </div>
             ))
           : posts.map(({ slug, date, title, authorname, authoravatar }) => (

@@ -10,7 +10,7 @@ interface Partner {
   text: string;
 }
 
-export default function Main(): JSX.Element {
+export default function Main() {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
   const { data: _Partner } = swr(`${apiUrl}/partners/@all`, 600000) as {
     data?: Partner[];
@@ -24,7 +24,7 @@ export default function Main(): JSX.Element {
           {Array.from({ length: 6 }).map((_, index) => (
             <a href={"#"} key={index} className="p-5 rounded-lg bg-[#090909]">
               <div className="w-full h-36 animate-pulse rounded-md overflow-hidden bg-white/10">
-                <div className="w-full h-full backdrop-blur flex items-center justify-center" />
+                <div className="w-full h-full backdrop-blur-sm flex items-center justify-center" />
               </div>
               <div className="w-20 animate-pulse h-6 mt-5 rounded-md bg-white/10" />
               <div className="mt-2 flex items-center flex-wrap">
@@ -61,7 +61,7 @@ export default function Main(): JSX.Element {
                   backgroundSize: "cover",
                 }}
               >
-                <div className="w-full h-full backdrop-blur flex items-center justify-center">
+                <div className="w-full h-full backdrop-blur-sm flex items-center justify-center">
                   <Image
                     className="w-24 h-24 rounded-full"
                     src={partner.logo}

@@ -32,14 +32,14 @@ export default function Component({ userId }: Props) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const contentData = JSON.stringify(content);
-    const url = `${baseURL}/blog/new?title=${encodeURIComponent(title)}&overview=${encodeURIComponent(overview)}&content=${contentData}`;
+    const url = `${baseURL}/blog/new?title=${encodeURIComponent(title)}&overview=${encodeURIComponent(overview)}&content=${encodeURIComponent(contentData)}`;
 
     try {
       const response = await fetch(url, {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
-          "X-userId": userId,
         },
       });
 
@@ -74,7 +74,7 @@ export default function Component({ userId }: Props) {
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               required
             />
           </div>
@@ -90,7 +90,7 @@ export default function Component({ userId }: Props) {
               id="overview"
               value={overview}
               onChange={(e) => setOverview(e.target.value)}
-              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               rows={3}
               required
             />
@@ -105,14 +105,14 @@ export default function Component({ userId }: Props) {
                 <textarea
                   value={section.body}
                   onChange={(e) => handleContentChange(index, e.target.value)}
-                  className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                   rows={3}
                   required
                 />
                 <button
                   type="button"
                   onClick={() => removeContentSection(index)}
-                  className="ml-2 p-2 bg-red-500 rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
+                  className="ml-2 p-2 bg-red-500 rounded-md hover:bg-red-600 focus:outline-hidden focus:ring-2 focus:ring-red-500"
                 >
                   <FaMinus />
                 </button>
@@ -121,7 +121,7 @@ export default function Component({ userId }: Props) {
             <button
               type="button"
               onClick={addContentSection}
-              className="w-full p-2 bg-green-500 text-white rounded-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 flex items-center justify-center"
+              className="w-full p-2 bg-green-500 text-white rounded-md hover:bg-green-600 focus:outline-hidden focus:ring-2 focus:ring-green-500 flex items-center justify-center"
             >
               <FaPlus className="mr-2" /> Add Section
             </button>
@@ -129,7 +129,7 @@ export default function Component({ userId }: Props) {
 
           <button
             type="submit"
-            className="w-full p-3 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 flex items-center justify-center"
+            className="w-full p-3 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-hidden focus:ring-2 focus:ring-purple-500 flex items-center justify-center"
           >
             <FaPaperPlane className="mr-2" /> Submit Blog
           </button>

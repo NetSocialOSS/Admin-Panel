@@ -205,6 +205,7 @@ export default function Bar() {
             if (index + 1 != sections.length) {
               return (
                 <div
+                  key={index}
                   onClick={() => {
                     var newsect = sections;
                     newsect = newsect.filter((item) => item !== section);

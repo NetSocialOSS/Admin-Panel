@@ -24,9 +24,9 @@ export default function AddPartner({ userId }: Props) {
     try {
       const response = await fetch(url, {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
-          "X-userId": userId || "",
         },
       });
 
@@ -66,7 +66,7 @@ export default function AddPartner({ userId }: Props) {
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               required
             />
           </div>
@@ -80,7 +80,7 @@ export default function AddPartner({ userId }: Props) {
               id="link"
               value={link}
               onChange={(e) => setLink(e.target.value)}
-              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               required
             />
           </div>
@@ -96,7 +96,7 @@ export default function AddPartner({ userId }: Props) {
               id="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               rows={3}
               required
             />
@@ -111,7 +111,7 @@ export default function AddPartner({ userId }: Props) {
               id="logo"
               value={logo}
               onChange={(e) => setLogo(e.target.value)}
-              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               required
             />
           </div>
@@ -125,14 +125,14 @@ export default function AddPartner({ userId }: Props) {
               id="banner"
               value={banner}
               onChange={(e) => setBanner(e.target.value)}
-              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-2 border border-blue-800 text-white bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               required
             />
           </div>
 
           <button
             type="submit"
-            className="w-full p-3 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 flex items-center justify-center"
+            className="w-full p-3 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-hidden focus:ring-2 focus:ring-purple-500 flex items-center justify-center"
           >
             <FaHandshake className="mr-2" /> Add Partner
           </button>

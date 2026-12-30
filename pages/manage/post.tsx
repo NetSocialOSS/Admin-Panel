@@ -16,9 +16,9 @@ const PostManagement: React.FC<Props> = ({ userId }) => {
     }
     const response = await fetch(`${baseURL}/admin/manage/post`, {
       method: "DELETE",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
-        "X-modid": userId,
         "X-postId": postId,
       },
     });
@@ -39,12 +39,12 @@ const PostManagement: React.FC<Props> = ({ userId }) => {
           <label htmlFor="postId" className="block font-medium mb-2">
             Post ID
           </label>
-          <div className="border border-blue-800 rounded rounded-lg">
+          <div className="border border-blue-800 rounded-sm rounded-lg">
             <input
               type="text"
               id="postId"
               placeholder="Enter the Post ID to delete..."
-              className={`w-full px-4 py-2 border text-white border-blue-800 bg-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500`}
+              className={`w-full px-4 py-2 border text-white border-blue-800 bg-black rounded-md focus:outline-hidden focus:ring-2 focus:ring-blue-500`}
               value={postId}
               onChange={(e) => setPostId(e.target.value)}
             />

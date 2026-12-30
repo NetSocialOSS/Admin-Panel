@@ -10,8 +10,8 @@ const NotFound = () => {
         <div className="px-6 lg:px-36 max-w-4xl">
           <div className="flex flex-col mt-20 justify-center text-center w-full">
             <p style={{ fontSize: "70px" }}>404</p>
-            <p className="mt-2 text-2xl text-transparent bg-clip-text bg-gradient-to-bl to-gray-200 from-gray-400 font-semibold"></p>
-            <p className="mt-1 text-xl text-transparent bg-clip-text bg-gradient-to-bl to-gray-400 from-gray-600 dark:to-gray-200 dark:from-gray-400 font-semibold">
+            <p className="mt-2 text-2xl text-transparent bg-clip-text bg-linear-to-bl to-gray-200 from-gray-400 font-semibold"></p>
+            <p className="mt-1 text-xl text-transparent bg-clip-text bg-linear-to-bl to-gray-400 from-gray-600 dark:to-gray-200 dark:from-gray-400 font-semibold">
               We couldn&apos;t find the page you were looking for.
             </p>
             <div className="mt-10">

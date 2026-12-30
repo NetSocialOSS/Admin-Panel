@@ -8,12 +8,12 @@ export default function Partners() {
           <div className="lg:text-center">
             <h2 className="mt-16 text-4xl font-bold leading-tight tracking-tight text-cyber-cyan sm:text-5xl">
               🤝{" "}
-              <span className="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent text-7xl text-center">
+              <span className="bg-linear-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent text-7xl text-center">
                 Our Partners
               </span>
             </h2>
             <p className="mt-4 max-w-2xl text-xl text-neon-blue lg:mx-auto">
-              <span className="bg-gradient-to-r from-orange-600 via-pink-600 to-purple-600 bg-clip-text ">
+              <span className="bg-linear-to-r from-orange-600 via-pink-600 to-purple-600 bg-clip-text ">
                 We value our partners at NetSocial and appreciate their support.
               </span>
             </p>

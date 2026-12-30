@@ -23,8 +23,9 @@ Make sure your Node version is above 20. Set up the .env right to get the best r
 ---
 
 ## Env Setup
-- Rename `.env.template` to `.env`.
-- Provide the required parameters such as `NEXT_PUBLIC_API_URL` should have the API URL.
+- Copy `.env.example` to `.env` and set `NEXT_PUBLIC_API_URL` to the Harbinger URL.
+- Add this panel's origin to `ALLOWED_ORIGINS` in Harbinger's `.env`.
+- Sign in on the website first; the panel uses the same API session cookie. To run both locally use `yarn dev -p 3001`.
 
 ## Contributors
 <a href="https://github.com/NetSocialOSS/Admin-Panel/graphs/contributors">

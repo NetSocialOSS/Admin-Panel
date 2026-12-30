@@ -1,7 +1,21 @@
 /* Import Tailwind CSS */
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* Tailwind 4 changed these defaults; keep the look this site was built with. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 @layer base {
   .input {
@@ -10,25 +24,32 @@
     @apply py-2;
     @apply px-4;
   }
-  .input:hover, .input:focus{
+  .input:hover,
+  .input:focus {
     @apply bg-zinc-900;
   }
 }
 
-input {
-  border-radius: 5px;
-  outline: none;
-  border: none;
+/* In a layer so that utility classes can still override it. */
+@layer base {
+  input {
+    border-radius: 5px;
+    outline: none;
+    border: none;
+  }
 }
 
-
-body, html {
-  background-color: rgb(5, 5, 5);
-  color: white;
+/* In a layer so that utility classes can still override it. */
+@layer base {
+  body,
+  html {
+    background-color: rgb(5, 5, 5);
+    color: white;
+  }
 }
 
 .gradient-wrapper {
-  background: radial-gradient(#1e3a8a,#000);
+  background: radial-gradient(#1e3a8a, #000);
   background-size: 100vw 100vh;
   opacity: 0.15;
   background-position: center;
@@ -38,11 +59,12 @@ body, html {
 }
 
 :focus {
-  outline: 2px solid #1e3a8a; 
+  outline: 2px solid #1e3a8a;
 }
 
-.hover-bg-zinc-900:hover, .hover-bg-zinc-900:focus {
-  background-color: #1e3a8a; 
+.hover-bg-zinc-900:hover,
+.hover-bg-zinc-900:focus {
+  background-color: #1e3a8a;
 }
 
 .text-on-bg-white {
